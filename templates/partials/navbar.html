@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="container navbar">
+    <a href="{{ url_for('home') }}" class="brand">LUMINOSA</a>
+    <nav class="desktop-nav">
+      {% for link in nav_links %}
+        <a href="{{ url_for(link.endpoint, **link.get('params', {})) }}">{{ link.label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <a href="{{ url_for('shop') }}" class="icon-button" aria-label="Buscar">⌕</a>
+      <a href="{{ url_for('about') }}" class="icon-button" aria-label="Cuenta">◦</a>
+      <a href="{{ url_for('wishlist') }}" class="icon-button has-count" aria-label="Favoritos">♡{% if wishlist_count %}<span class="count-badge">{{ wishlist_count }}</span>{% endif %}</a>
+      <a href="{{ url_for('cart') }}" class="icon-button has-count" aria-label="Carrito">◫{% if cart_count %}<span class="count-badge">{{ cart_count }}</span>{% endif %}</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#f4f0f4"/>
+  <path d="M240 570 C340 430 540 430 640 570 C740 710 960 710 1130 540 L1130 760 L240 760 Z" fill="#dba0af" opacity=".82"/>
+  <rect x="760" y="250" width="420" height="110" rx="28" fill="#f2c6cf" transform="rotate(6 760 250)"/>
+  <rect x="1060" y="240" width="90" height="110" rx="24" fill="#d8a18e" transform="rotate(6 1060 240)"/>
+  <rect x="820" y="360" width="40" height="170" rx="20" fill="#f2e3e7" transform="rotate(18 820 360)"/>
+  <ellipse cx="840" cy="530" rx="48" ry="20" fill="#dca1af" transform="rotate(18 840 530)"/>
+  <text x="963" y="317" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#2b1e1a" transform="rotate(6 963 317)">LUMINOSA</text>
+</svg>

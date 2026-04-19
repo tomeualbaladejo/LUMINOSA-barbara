@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ category_item.name }} | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="soft-card category-hero">
+    <div class="category-hero-grid">
+      <div class="category-hero-copy">
+        <p class="eyebrow">Categoría</p>
+        <h1 class="section-title">{{ category_item.name }}</h1>
+        <p class="section-copy">{{ category_item.description }}</p>
+      </div>
+      <div class="category-hero-image"><img src="{{ url_for('static', filename=category_item.image) }}" alt="{{ category_item.name }}"></div>
+    </div>
+  </div>
+  <div class="shop-layout category-layout">
+    <aside class="soft-card filter-panel">
+      <form method="get" class="filter-form">
+        <label><span>Buscar</span><input class="field" type="text" name="q" value="{{ filters.q }}" placeholder="Buscar en {{ category_item.name|lower }}"></label>
+        <label><span>Precio</span>
+          <select class="field" name="price">
+            <option value="all" {% if filters.price == 'all' %}selected{% endif %}>Todos los precios</option>
+            <option value="under-35" {% if filters.price == 'under-35' %}selected{% endif %}>Menos de 35 €</option>
+            <option value="35-50" {% if filters.price == '35-50' %}selected{% endif %}>35 € - 50 €</option>
+            <option value="50+" {% if filters.price == '50+' %}selected{% endif %}>Más de 50 €</option>
+          </select>
+        </label>
+        <label><span>Ordenar</span>
+          <select class="field" name="sort">
+            <option value="featured" {% if filters.sort == 'featured' %}selected{% endif %}>Destacados</option>
+            <option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>Novedades</option>
+            <option value="best-selling" {% if filters.sort == 'best-selling' %}selected{% endif %}>Más vendidos</option>
+            <option value="price-low" {% if filters.sort == 'price-low' %}selected{% endif %}>Precio: de menor a mayor</option>
+            <option value="price-high" {% if filters.sort == 'price-high' %}selected{% endif %}>Precio: de mayor a menor</option>
+          </select>
+        </label>
+        <button type="submit" class="button button-primary button-block">Aplicar filtros</button>
+      </form>
+    </aside>
+    <div class="catalog-panel">
+      <div class="results-row"><p>{{ products|length }} productos</p></div>
+      <div class="catalog-grid">
+        {% for product in products %}
+          {% include "partials/product_card.html" %}
+        {% else %}
+          <div class="soft-card empty-state">Ningún producto coincide con los filtros actuales en esta categoría.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

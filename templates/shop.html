@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Tienda | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="page-intro">
+    <p class="eyebrow">Tienda</p>
+    <h1 class="section-title">Una colección cuidada para rostro, ojos y labios</h1>
+    <p class="section-copy">Construye tu ritual con fórmulas luminosas para la tez, esenciales refinados para la mirada y labios impecables.</p>
+  </div>
+  <div class="shop-layout">
+    <aside class="soft-card filter-panel">
+      <form method="get" class="filter-form">
+        <label><span>Buscar</span><input class="field" type="text" name="q" value="{{ filters.q }}" placeholder="Buscar productos"></label>
+        <label><span>Categoría</span>
+          <select class="field" name="category">
+            <option value="all" {% if filters.category == 'all' %}selected{% endif %}>Todas las categorías</option>
+            <option value="face" {% if filters.category == 'face' %}selected{% endif %}>Rostro</option>
+            <option value="eyes" {% if filters.category == 'eyes' %}selected{% endif %}>Ojos</option>
+            <option value="lips" {% if filters.category == 'lips' %}selected{% endif %}>Labios</option>
+          </select>
+        </label>
+        <label><span>Precio</span>
+          <select class="field" name="price">
+            <option value="all" {% if filters.price == 'all' %}selected{% endif %}>Todos los precios</option>
+            <option value="under-35" {% if filters.price == 'under-35' %}selected{% endif %}>Menos de 35 €</option>
+            <option value="35-50" {% if filters.price == '35-50' %}selected{% endif %}>35 € - 50 €</option>
+            <option value="50+" {% if filters.price == '50+' %}selected{% endif %}>Más de 50 €</option>
+          </select>
+        </label>
+        <label><span>Ordenar</span>
+          <select class="field" name="sort">
+            <option value="featured" {% if filters.sort == 'featured' %}selected{% endif %}>Destacados</option>
+            <option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>Novedades</option>
+            <option value="best-selling" {% if filters.sort == 'best-selling' %}selected{% endif %}>Más vendidos</option>
+            <option value="price-low" {% if filters.sort == 'price-low' %}selected{% endif %}>Precio: de menor a mayor</option>
+            <option value="price-high" {% if filters.sort == 'price-high' %}selected{% endif %}>Precio: de mayor a menor</option>
+          </select>
+        </label>
+        <button type="submit" class="button button-primary button-block">Aplicar filtros</button>
+      </form>
+    </aside>
+    <div class="catalog-panel">
+      <div class="results-row"><p>{{ products|length }} productos</p></div>
+      <div class="catalog-grid">
+        {% for product in products %}
+          {% include "partials/product_card.html" %}
+        {% else %}
+          <div class="soft-card empty-state">Ningún producto coincide con tu búsqueda. Prueba a ampliar los filtros.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

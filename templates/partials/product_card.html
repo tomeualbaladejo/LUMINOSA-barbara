@@ -1,0 +1,29 @@
+<article class="product-card soft-card">
+  <a href="{{ url_for('product', slug=product.slug) }}" class="product-media">
+    <span class="product-tag">{{ category_meta[product.category].name }}</span>
+    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+  </a>
+  <div class="product-body">
+    <div class="product-heading">
+      <div>
+        <h3><a href="{{ url_for('product', slug=product.slug) }}">{{ product.name }}</a></h3>
+        <p class="muted">{{ product.short_description }}</p>
+      </div>
+      <strong>{{ format_eur(product.price) }}</strong>
+    </div>
+    <div class="product-meta">
+      <span>{{ product.rating }} / 5</span>
+      <span>{{ product.reviews }} reseñas</span>
+    </div>
+    <div class="card-actions">
+      <form action="{{ url_for('add_to_cart', slug=product.slug) }}" method="post">
+        <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+        <button type="submit" class="button button-secondary button-block">Añadir al carrito</button>
+      </form>
+      <form action="{{ url_for('wishlist.toggle') if false else url_for('toggle_wishlist', slug=product.slug) }}" method="post">
+        <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+        <button type="submit" class="button icon-heart">{% if product.slug in wishlist_slugs %}♥{% else %}♡{% endif %}</button>
+      </form>
+    </div>
+  </div>
+</article>

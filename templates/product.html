@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="product-layout">
+    <div class="product-gallery">
+      <div class="product-thumbs">
+        {% for image in product.gallery %}
+          <a href="{{ url_for('product', slug=product.slug, image=loop.index0) }}" class="thumb-link {% if selected_index == loop.index0 %}active{% endif %}"><img src="{{ url_for('static', filename=image) }}" alt="{{ product.name }}"></a>
+        {% endfor %}
+      </div>
+      <div class="soft-card product-main-image"><div class="product-main-frame"><img src="{{ url_for('static', filename=selected_image) }}" alt="{{ product.name }}"></div></div>
+    </div>
+    <div class="product-details">
+      <div class="detail-copy">
+        <p class="eyebrow">{{ category_meta[product.category].name }}</p>
+        <h1>{{ product.name }}</h1>
+        <div class="rating-row"><span>{{ product.rating }} / 5</span><span>{{ product.reviews }} reseñas</span></div>
+        <p class="product-price">{{ format_eur(product.price) }}</p>
+        <p class="product-description">{{ product.description }}</p>
+      </div>
+      <div class="soft-card benefit-box">
+        <p class="mini-heading">Por qué te encantará</p>
+        <div class="pill-row">{% for benefit in product.benefits %}<span class="pill">{{ benefit }}</span>{% endfor %}</div>
+      </div>
+      {% if product.shades %}
+      <div>
+        <p class="field-label">Tonos</p>
+        <div class="pill-row">{% for shade in product.shades %}<span class="pill pill-outline">{{ shade }}</span>{% endfor %}</div>
+      </div>
+      {% endif %}
+      <form action="{{ url_for('add_to_cart', slug=product.slug) }}" method="post" class="purchase-form">
+        <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+        <label class="quantity-group"><span class="field-label">Cantidad</span><input class="field quantity-input" type="number" min="1" name="quantity" value="1"></label>
+        <button type="submit" class="button button-primary">Añadir al carrito</button>
+      </form>
+      <div class="soft-card review-box">
+        <p class="mini-heading">Reseñas</p>
+        <div class="review-item"><strong>Acabado soft-focus sin resultar pesado.</strong><p>Textura elegante, acabado precioso y un envase que luce espectacular en el tocador.</p></div>
+        <div class="review-item"><strong>Justo la luminosidad pulida que buscaba.</strong><p>Todo se siente refinado en lugar de excesivo. En persona transmite muchísimo lujo.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="related-section">
+    <div class="section-heading"><div><p class="eyebrow">Relacionado</p><h2 class="section-title">Completa el look</h2></div></div>
+    <div class="three-grid">{% for product in related_products %}{% include "partials/product_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

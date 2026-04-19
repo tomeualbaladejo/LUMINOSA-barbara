@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Carrito | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="page-intro"><p class="eyebrow">Carrito</p><h1 class="section-title">Una selección pulida antes de finalizar la compra</h1></div>
+  <div class="cart-layout">
+    <div class="cart-items">
+      {% if cart["items"] %}
+        {% for item in cart["items"] %}
+        <article class="soft-card cart-item">
+          <img src="{{ url_for('static', filename=item.product.image) }}" alt="{{ item.product.name }}">
+          <div class="cart-item-body">
+            <div><h2>{{ item.product.name }}</h2><p class="muted">{{ item.product.short_description }}</p></div>
+            <div class="cart-item-actions">
+              <form action="{{ url_for('cart') }}" method="post" class="cart-update-form">
+                <input type="hidden" name="slug" value="{{ item.product.slug }}">
+                <input class="field small-field" type="number" min="1" name="quantity" value="{{ item.quantity }}">
+                <button type="submit" class="button button-secondary">Actualizar</button>
+              </form>
+              <div class="cart-side-actions">
+                <p>{{ format_eur(item.product.price) }} cada uno</p>
+                <form action="{{ url_for('remove_from_cart', slug=item.product.slug) }}" method="post"><button type="submit" class="link-button">Eliminar</button></form>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      {% else %}
+        <div class="soft-card empty-state">Tu carrito está vacío por ahora. Explora la <a href="{{ url_for('shop') }}">tienda</a> para añadir tu primer producto.</div>
+      {% endif %}
+    </div>
+    <aside class="soft-card summary-card">
+      <h2>Resumen del pedido</h2>
+      <div class="summary-rows">
+        <div><span>Subtotal</span><strong>{{ format_eur(cart["subtotal"]) }}</strong></div>
+        <div><span>Envío</span><strong>{{ format_eur(cart["shipping"]) }}</strong></div>
+        <div class="summary-total"><span>Total</span><strong>{{ format_eur(cart["total"]) }}</strong></div>
+      </div>
+      <input class="field" type="text" placeholder="Código promocional">
+      <a href="{{ url_for('checkout') }}" class="button button-primary button-block">Finalizar compra</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

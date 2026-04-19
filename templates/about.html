@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sobre nosotros | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="about-layout">
+    <div class="soft-card about-image-card"><div class="about-image-frame"><img src="{{ url_for('static', filename='images/foundation-model.svg') }}" alt="Campaña de marca LUMINOSA"></div></div>
+    <div class="about-copy">
+      <p class="eyebrow">Sobre LUMINOSA</p>
+      <h1 class="section-title">Luminosidad, elegancia, sencillez</h1>
+      <p class="section-copy">LUMINOSA nace de una idea clara: la belleza se siente más lujosa cuando nada es excesivo. Nos centramos en texturas refinadas, envases esculturales y una luminosidad suave que realza sin ocultar.</p>
+      <p class="section-copy">Cada fórmula está concebida como un esencial. Los tonos son versátiles, los acabados pulidos y la experiencia transmite calma. Es una marca pensada para el ritual moderno: effortless, luminosa y con alma editorial.</p>
+      <div class="soft-card about-pillars">
+        <div><p class="pillar-number">01</p><p>Fórmulas de tez con efecto soft-focus</p></div>
+        <div><p class="pillar-number">02</p><p>Neutros elegantes y acentos en oro rosado</p></div>
+        <div><p class="pillar-number">03</p><p>Esenciales minimalistas con presencia premium</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

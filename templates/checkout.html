@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Finalizar compra | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="page-intro">
+    <p class="eyebrow">Finalizar compra</p>
+    <h1 class="section-title">Una finalización de compra con acabado premium</h1>
+    {% if success_message %}<p class="success-copy">{{ success_message }}</p>{% endif %}
+  </div>
+  <div class="checkout-layout">
+    <form class="soft-card checkout-form" method="post">
+      <input class="field" name="first_name" placeholder="Nombre">
+      <input class="field" name="last_name" placeholder="Apellidos">
+      <input class="field span-2" name="email" placeholder="Correo electrónico">
+      <input class="field span-2" name="street" placeholder="Dirección">
+      <input class="field" name="city" placeholder="Ciudad">
+      <input class="field" name="postal_code" placeholder="Código postal">
+      <input class="field" name="country" placeholder="País">
+      <input class="field" name="phone" placeholder="Teléfono">
+      <input class="field span-2" name="card_number" placeholder="Número de tarjeta">
+      <input class="field" name="expiry" placeholder="MM / YY">
+      <input class="field" name="cvc" placeholder="CVC">
+      <button type="submit" class="button button-primary span-2">Realizar pedido</button>
+    </form>
+    <aside class="soft-card summary-card">
+      <h2>Resumen del pedido</h2>
+      <div class="summary-rows">
+        <div><span>Productos</span><strong>{{ format_eur(cart["subtotal"]) }}</strong></div>
+        <div><span>Envío</span><strong>{{ format_eur(cart["shipping"]) }}</strong></div>
+        <div><span>Impuestos estimados</span><strong>{{ format_eur(cart["tax"]) }}</strong></div>
+        <div class="summary-total"><span>Total</span><strong>{{ format_eur(cart["checkout_total"]) }}</strong></div>
+      </div>
+      <p class="muted">La finalización de compra se presenta solo como interfaz, con una maquetación premium lista para integrar pagos reales.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

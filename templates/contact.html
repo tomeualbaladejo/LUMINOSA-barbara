@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Contacto | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="contact-layout">
+    <div class="contact-copy">
+      <p class="eyebrow">Contacto</p>
+      <h1 class="section-title">Nos encantará saber de ti</h1>
+      <p class="section-copy">Escríbenos para pedidos, asesoramiento de tonos, prensa o atención al cliente.</p>
+      <div class="soft-card contact-card">
+        <p>hello@luminosa-beauty.com</p>
+        <p>+34 900 555 221</p>
+        <p>De lunes a viernes, 09:00 - 18:00 CET</p>
+      </div>
+    </div>
+    <form class="soft-card contact-form" method="post">
+      {% if success_message %}<p class="success-copy span-2">{{ success_message }}</p>{% endif %}
+      <input class="field" name="first_name" placeholder="Nombre">
+      <input class="field" name="last_name" placeholder="Apellidos">
+      <input class="field span-2" name="email" placeholder="Correo electrónico">
+      <input class="field span-2" name="subject" placeholder="Asunto">
+      <textarea class="field textarea span-2" name="message" placeholder="Tu mensaje"></textarea>
+      <button type="submit" class="button button-primary span-2">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

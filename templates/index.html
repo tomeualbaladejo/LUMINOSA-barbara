@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}LUMINOSA | Belleza premium{% endblock %}
+{% block content %}
+<section class="container hero-section">
+  <div class="hero-grid">
+    <div class="soft-card hero-copy">
+      <p class="eyebrow">Rituales de belleza premium</p>
+      <h1>Belleza luminosa, refinada</h1>
+      <p class="lead">Una selección de lujo sereno para rostro, ojos y labios, pensada para dejar la piel luminosa y cada detalle en su sitio.</p>
+      <div class="button-row">
+        <a href="{{ url_for('shop') }}" class="button button-primary">Comprar ahora</a>
+        <a href="#discover" class="button button-secondary">Descubrir</a>
+      </div>
+    </div>
+    <div class="soft-card hero-image-card">
+      <div class="hero-image-frame">
+        <img src="{{ url_for('static', filename='images/foundation-bottle.svg') }}" alt="LUMINOSA Base Fluida">
+        <span class="floating-label">Esencial destacado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-space" id="discover">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Categorías</p>
+      <h2 class="section-title">Los esenciales, seleccionados con intención</h2>
+    </div>
+    <p class="section-copy">Tres universos para rostro, ojos y labios, cada uno definido por acabados luminosos y una estética depurada.</p>
+  </div>
+  <div class="three-grid">
+    {% for slug, category in category_meta.items() %}
+    <a href="{{ url_for('category', slug=slug) }}" class="category-card soft-card">
+      <div class="category-image"><img src="{{ url_for('static', filename=category.image) }}" alt="{{ category.name }}"></div>
+      <div class="category-body">
+        <h3>{{ category.name }}</h3>
+        <p>{{ category.description }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section-space">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Más vendidos</p>
+      <h2 class="section-title">Fórmulas favoritas de culto</h2>
+    </div>
+    <p class="section-copy">Las piezas a las que nuestras clientas vuelven por su elegancia natural y su luz favorecedora.</p>
+  </div>
+  <div class="four-grid">
+    {% for product in best_sellers %}
+      {% include "partials/product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section-space">
+  <div class="soft-card editorial-card">
+    <div class="editorial-grid">
+      <div class="editorial-image"><img src="{{ url_for('static', filename='images/hydra-shine-lip-gloss.svg') }}" alt="Gloss Hydra-Shine"></div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Editorial</p>
+        <h2>El arte de la luminosidad</h2>
+        <p>Texturas que captan la luz, tonos rosados suaves y una contención sofisticada definen la mirada de LUMINOSA. El resultado es una luminosidad íntima, actual y extraordinariamente fácil de llevar.</p>
+        <a href="{{ url_for('about') }}" class="button button-secondary">Leer la historia</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section-space">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Novedades</p>
+      <h2 class="section-title">Nuevas incorporaciones a la colección</h2>
+    </div>
+  </div>
+  <div class="three-grid">
+    {% for product in new_arrivals %}
+      {% include "partials/product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container section-space">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Testimonios</p>
+      <h2 class="section-title">Lo que dicen nuestras clientas</h2>
+    </div>
+  </div>
+  <div class="three-grid">
+    {% for testimonial in testimonials %}
+    <article class="soft-card testimonial-card">
+      <p class="quote-mark">“</p>
+      <p class="testimonial-copy">{{ testimonial.quote }}</p>
+      <p class="testimonial-name">{{ testimonial.name }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

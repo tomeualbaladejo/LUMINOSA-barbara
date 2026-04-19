@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Favoritos | LUMINOSA{% endblock %}
+{% block content %}
+<section class="container page-section">
+  <div class="page-intro">
+    <p class="eyebrow">Favoritos</p>
+    <h1 class="section-title">Guardados para más tarde</h1>
+    <p class="section-copy">Una selección rápida de los productos LUMINOSA a los que quieres volver.</p>
+  </div>
+  <div class="catalog-grid">
+    {% for product in products %}
+      {% include "partials/product_card.html" %}
+    {% else %}
+      <div class="soft-card empty-state">Tu lista de favoritos está vacía. Explora la <a href="{{ url_for('shop') }}">tienda</a> y guarda tus productos con el corazón.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
